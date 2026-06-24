@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4 Nhóm Kỹ Năng Lõi — La Bàn Tương Lai</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .skill-detail { padding: 4rem 2rem; border-bottom: 1px solid var(--border); }
+    .skill-detail-inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; }
+    .skill-sidebar { position: sticky; top: 80px; }
+    .skill-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.1rem; border-radius: 100px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1.25rem; }
+    .badge-1 { background: #D8F3DC; color: #1B4332; }
+    .badge-2 { background: #FFF3E0; color: #E76F00; }
+    .badge-3 { background: #EDE7F6; color: #6A1B9A; }
+    .badge-4 { background: #E3F2FD; color: #1565C0; }
+    .skill-detail-title { font-size: clamp(1.5rem, 2.5vw, 2.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 0.75rem; }
+    .skill-evidence { background: var(--bg); border-radius: var(--radius); padding: 1.25rem; margin-top: 1.5rem; }
+    .evidence-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 0.5rem; }
+    .evidence-stat { font-size: 1.6rem; font-weight: 800; color: var(--green); letter-spacing: -0.03em; }
+    .evidence-note { font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.25rem; line-height: 1.5; }
+    .skill-body p { font-size: 0.97rem; line-height: 1.8; color: var(--ink); margin-bottom: 1.25rem; }
+    .skill-body h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; margin-top: 1.75rem; }
+    .vn-note { background: var(--amber-light); border-left: 3px solid var(--amber); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 1rem 1.25rem; margin-top: 1.5rem; }
+    .vn-note-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 0.4rem; }
+    .vn-note p { font-size: 0.88rem; color: var(--ink); margin: 0; line-height: 1.7; }
+    .sub-skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin: 1.5rem 0; }
+    .sub-skill { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; }
+    .sub-skill-name { font-size: 0.88rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .sub-skill-desc { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.5; }
+    @media (max-width: 768px) {
+      .skill-detail-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .skill-sidebar { position: static; }
+      .sub-skills { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">🧭 La Bàn Tương Lai</a>
+    <div class="nav-links">
+      <a href="index.html">Tổng quan</a>
+      <a href="skills.html" class="active">4 Nhóm kỹ năng</a>
+      <a href="tools.html">Công cụ học tập</a>
+      <a href="action.html">Lộ trình hành động</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-close" onclick="toggleMenu()">✕</div>
+  <a href="index.html" onclick="toggleMenu()">Tổng quan</a>
+  <a href="skills.html" onclick="toggleMenu()">4 Nhóm kỹ năng</a>
+  <a href="tools.html" onclick="toggleMenu()">Công cụ học tập</a>
+  <a href="action.html" onclick="toggleMenu()">Lộ trình hành động</a>
+</div>
+
+<!-- PAGE HEADER -->
+<section class="section" style="padding-bottom: 2rem;">
+  <div class="section-inner">
+    <span class="section-label">Chi tiết</span>
+    <h1 class="section-title">Bốn nhóm kỹ năng lõi</h1>
+    <p class="section-sub">Kết luận hội tụ từ WEF Future of Jobs 2025, OECD Learning Compass 2030 và McKinsey "Agents, robots, and us" (11/2025) — ba góc nhìn, một câu trả lời.</p>
+  </div>
+</section>
+
+<!-- NHÓM 1: NHẬN THỨC -->
+<div class="skill-detail" id="nhan-thuc">
+  <div class="skill-detail-inner">
+    <div class="skill-sidebar">
+      <div class="skill-badge badge-1">🧠 Nhóm 01</div>
+      <h2 class="skill-detail-title">Tư duy nhận thức bậc cao</h2>
+      <div class="skill-evidence">
+        <div class="evidence-label">Bằng chứng WEF 2025</div>
+        <div class="evidence-stat">7/10</div>
+        <div class="evidence-note">doanh nghiệp coi tư duy phân tích là kỹ năng thiết yếu nhất — kỳ thứ ba liên tiếp dẫn đầu</div>
+      </div>
+    </div>
+    <div class="skill-body">
+      <p>Đây là nhóm nền tảng nhất và có bằng chứng ủng hộ mạnh nhất. Tư duy phân tích — khả năng bóc tách vấn đề phức tạp, đánh giá bằng chứng một cách hệ thống và rút ra kết luận có lý lẽ — đã là kỹ năng lõi số một trong ba kỳ WEF Future of Jobs Report liên tiếp.</p>
+
+      <h3>Vì sao quan trọng hơn bao giờ hết trong kỷ nguyên AI?</h3>
+      <p>AI tạo ra văn bản nghe rất thuyết phục nhưng có thể sai một cách tự tin (hallucination). Một người không có tư duy phản biện sẽ chấp nhận đầu ra AI như sự thật. Hiện tượng "automation bias" — xu hướng tin đầu ra của máy hơn phán đoán của chính mình ngay cả khi máy sai — là rủi ro thực tế đã được nhiều nghiên cứu hành vi ghi nhận. Tư duy phản biện là lớp phòng vệ duy nhất chống lại điều này.</p>
+
+      <div class="sub-skills">
+        <div class="sub-skill">
+          <div class="sub-skill-name">🔍 Tư duy phân tích</div>
+          <div class="sub-skill-desc">Bóc tách vấn đề, đánh giá bằng chứng, rút kết luận có lý lẽ. Kỹ năng số một theo WEF.</div>
+        </div>
+        <div class="sub-skill">
+          <div class="sub-skill-name">⚖️ Tư duy phản biện</div>
+          <div class="sub-skill-desc">Phát hiện lỗ hổng lập luận, kiểm chứng nguồn, chống automation bias khi dùng AI.</div>
+        </div>
+        <div class="sub-skill">
+          <div class="sub-skill-name">💡 Tư duy sáng tạo</div>
+          <div class="sub-skill-desc">Thách thức giả định, kết nối liên ngành, tạo giá trị mới. Xếp thứ 4 kỹ năng lõi WEF.</div>
+        </div>
+        <div class="sub-skill">
+          <div class="sub-skill-name">🕸️ Tư duy hệ thống</div>
+          <div class="sub-skill-desc">Hiểu cách các phần kết nối và tương tác. Cần để giải quyết vấn đề phức tạp liên ngành.</div>
+        </div>
+      </div>
+
+      <div class="vn-note">
+        <div class="vn-note-label">📍 Bối cảnh Việt Nam</div>
+        <p>PISA 2022: Toán 469, Khoa học 472 điểm (gần mức trung bình OECD) — nền tảng vững. Nhưng tỉ lệ đạt mức xuất sắc (Level 5–6) thấp hơn trung bình OECD. Hệ thống giỏi tạo nền tảng nhưng yếu đúng phần tư duy bậc cao và độc lập — đúng phần AI đòi hỏi nhiều nhất. Phụ huynh cần bù đắp phần này ngoài nhà trường.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NHÓM 2: XÃ HỘI -->
+<div class="skill-detail" id="xa-hoi">
+  <div class="skill-detail-inner">
+    <div class="skill-sidebar">
+      <div class="skill-badge badge-2">🤝 Nhóm 02</div>
+      <h2 class="skill-detail-title">Kỹ năng xã hội–cảm xúc</h2>
+      <div class="skill-evidence">
+        <div class="evidence-label">Bằng chứng Durlak et al. 2011</div>
+        <div class="evidence-stat">+11 pct</div>
+        <div class="evidence-note">điểm thành tích học tập của 270.034 học sinh tham gia chương trình SEL — nghiên cứu tổng hợp trên 213 chương trình</div>
+      </div>
+    </div>
+    <div class="skill-body">
+      <p>Nếu nhóm nhận thức là "phần cứng" của tư duy, thì nhóm xã hội–cảm xúc là phần khiến con người không thể bị thay thế. McKinsey khẳng định rõ: kỹ năng dựa trên nhận thức cảm xúc và kết nối cá nhân — huấn luyện, hỗ trợ, chăm sóc, đàm phán — là nhóm chịu ít tác động nhất từ AI.</p>
+
+      <h3>Bằng chứng định lượng</h3>
+      <p>Phân tích tổng hợp kinh điển của Durlak và cộng sự (2011), công bố trên <em>Child Development</em>, trên 213 chương trình học tập xã hội–cảm xúc (SEL) với 270.034 học sinh từ mẫu giáo đến lớp 12, cho thấy học sinh tham gia SEL đạt mức tăng tương đương 11 điểm phần trăm trong thành tích học tập, đồng thời cải thiện thái độ, hành vi xã hội tích cực và giảm rối loạn cảm xúc. Kỹ năng "mềm" tạo ra kết quả "cứng".</p>
+
+      <h3>Tại sao khả năng phục hồi quan trọng hơn bao giờ hết</h3>
+      <p>Khả năng phục hồi, linh hoạt và nhanh nhẹn là kỹ năng lõi số hai của WEF, tăng 17 điểm phần trăm so với kỳ 2023. Lý do: trong một thế giới khủng hoảng diễn ra thường xuyên hơn — đại dịch, đứt gãy chuỗi cung ứng, biến động địa chính trị — nhà tuyển dụng cần người và đội nhóm có thể thích ứng với bất định.</p>
+
+      <div class="sub-skills">
+        <div class="sub-skill">
+          <div class="sub-skill-name">🗣️ Giao tiếp hiệu quả</div>
+          <div class="sub-skill-desc">Biểu đạt rõ ràng, lắng nghe chủ động, điều chỉnh thông điệp theo người nghe.</div>
+        </div>
+        <div class="sub-skill">
+          <div class="sub-skill-name">❤️ Đồng cảm</div>
+          <div class="sub-skill-desc">Nhận ra và phản hồi với cảm xúc người khác. Cốt lõi của chăm sóc, tư vấn và lãnh đạo.</div>
+        </div>
+        <div class="sub-skill">
+          <div class="sub-skill-name">🌊 Khả năng phục hồi</div>
+          <div class="sub-skill-desc">Thích nghi với thất bại và bất định. Kỹ năng tăng nhanh nhất theo WEF (+17 pp).</div>
+        </div>
+        <div class="sub-skill">
+          <div class="sub-skill-name">🏆 Lãnh đạo & ảnh hưởng</div>
+          <div class="sub-skill-desc">Truyền cảm hứng, điều phối đội nhóm, tạo ảnh hưởng. Tăng mạnh nhất: +22 pp (WEF).</div>
+        </div>
+      </div>
+
+      <div class="vn-note">
+        <div class="vn-note-label">📍 Bối cảnh Việt Nam</div>
+        <p>Văn hóa học đường Việt Nam truyền thống nhấn mạnh thành tích cá nhân và thi cử, ít không gian cho hợp tác, tranh luận và biểu đạt cảm xúc. Đây là khoảng trống mà phụ huynh Việt cần chủ động bù đắp ngoài nhà trường — câu lạc bộ, tranh biện, hoạt động nhóm thực sự.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NHÓM 3: HỌC CÁCH HỌC -->
+<div class="skill-detail" id="hoc-cach-hoc">
+  <div class="skill-detail-inner">
+    <div class="skill-sidebar">
+      <div class="skill-badge badge-3">🔄 Nhóm 03</div>
+      <h2 class="skill-detail-title">Học cách học</h2>
+      <div class="skill-evidence">
+        <div class="evidence-label">Ước tính WEF 2025</div>
+        <div class="evidence-stat">59/100</div>
+        <div class="evidence-note">người trong lực lượng lao động toàn cầu cần đào tạo lại hoặc nâng cao kỹ năng đến 2030</div>
+      </div>
+    </div>
+    <div class="skill-body">
+      <p>Đây có lẽ là nhóm quan trọng nhất với một đứa trẻ chưa rõ định hướng, vì nó quyết định khả năng tiếp thu mọi kỹ năng khác trong tương lai. WEF xếp "tò mò và học tập suốt đời" vào nhóm kỹ năng tăng giá trị nhanh nhất đến 2030.</p>
+
+      <h3>Siêu nhận thức — kỹ năng "mẹ"</h3>
+      <p>Trái tim của nhóm này là siêu nhận thức (metacognition) — "tư duy về tư duy", khả năng theo dõi, đánh giá và điều chỉnh cách mình học. MIT Teaching & Learning Lab mô tả: chuyên gia không chỉ có nhiều kiến thức được tổ chức tốt hơn, mà còn có kỹ năng siêu nhận thức phát triển cao — họ tự nhận thức về bản thân như một người học, thường xuyên phản tư để hiểu vì sao chiến lược của mình hiệu quả hay không.</p>
+
+      <p>Quan trọng nhất: siêu nhận thức <strong>học được và dạy được</strong>. Một người làm chủ siêu nhận thức trở thành "hệ thống tự dạy" — có khả năng tiếp thu bất kỳ kỹ năng nào, thích ứng với bất kỳ thách thức nào.</p>
+
+      <h3>Thực hành ngay hôm nay</h3>
+      <div class="sub-skills">
+        <div class="sub-skill">
+          <div class="sub-skill-name">📓 Nhật ký học tập</div>
+          <div class="sub-skill-desc">Ghi lại hàng ngày: học được gì, còn chưa hiểu gì, sẽ học tiếp thế nào. 5 phút/ngày.</div>
+        </div>
+        <div class="sub-skill">
+          <div class="sub-skill-name">🃏 Spaced repetition</div>
+          <div class="sub-skill-desc">Ôn tập cách quãng thay vì học nhồi. Tạo ghi nhớ bền nhất — dùng Anki hoặc RemNote.</div>
+        </div>
+        <div class="sub-skill">
+          <div class="sub-skill-name">🌱 Tư duy phát triển</div>
+          <div class="sub-skill-desc">"Tôi chưa biết" thay vì "Tôi không biết". Thất bại là dữ liệu, không phải bản án.</div>
+        </div>
+        <div class="sub-skill">
+          <div class="sub-skill-name">🔭 Tò mò có chủ đích</div>
+          <div class="sub-skill-desc">Đặt câu hỏi trước khi học, không sau. "Tôi muốn biết điều gì?" định hướng quá trình học.</div>
+        </div>
+      </div>
+
+      <div class="vn-note">
+        <div class="vn-note-label">📍 Khuyến nghị đặc biệt</div>
+        <p>Khóa "Learning How to Learn" của Barbara Oakley trên Coursera — miễn phí audit, được đánh giá là khóa online phổ biến nhất mọi thời đại. Nên học trước mọi thứ khác. OECD đặt nhóm này vào trung tâm Learning Compass 2030 với khẩu hiệu: "hành động, thay vì bị hành động".</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NHÓM 4: AI LITERACY -->
+<div class="skill-detail" id="ai-literacy">
+  <div class="skill-detail-inner">
+    <div class="skill-sidebar">
+      <div class="skill-badge badge-4">🤖 Nhóm 04</div>
+      <h2 class="skill-detail-title">AI Literacy & Tiếng Anh</h2>
+      <div class="skill-evidence">
+        <div class="evidence-label">McKinsey 2025</div>
+        <div class="evidence-stat">7×</div>
+        <div class="evidence-note">tốc độ tăng cầu về "AI fluency" trong hai năm — nhanh nhất mọi kỹ năng trong tin tuyển dụng tại Mỹ</div>
+      </div>
+    </div>
+    <div class="skill-body">
+      <p>AI literacy thực sự không phải là prompt engineering hay kỹ thuật code. Khung AILit của OECD và Ủy ban châu Âu (2025) định nghĩa rõ: đó là tư duy phản biện, đạo đức và phán đoán khi tương tác với AI. Khung này sẽ là nền tảng cho bài đánh giá Media & AI Literacy đầu tiên của PISA 2029.</p>
+
+      <h3>Bốn miền năng lực AI (OECD–EC AILit 2025)</h3>
+      <div class="sub-skills">
+        <div class="sub-skill">
+          <div class="sub-skill-name">👁️ Tương tác (Engage)</div>
+          <div class="sub-skill-desc">Nhận ra AI trong công cụ hằng ngày, đánh giá đầu ra về độ chính xác và thiên kiến.</div>
+        </div>
+        <div class="sub-skill">
+          <div class="sub-skill-name">🎨 Sáng tạo (Create)</div>
+          <div class="sub-skill-desc">Dùng AI như đối tác sáng tạo, đảm bảo sử dụng có đạo đức và ghi nguồn đầy đủ.</div>
+        </div>
+        <div class="sub-skill">
+          <div class="sub-skill-name">⚙️ Quản lý (Manage)</div>
+          <div class="sub-skill-desc">Quyết định khi nào và cách nào dùng AI để hỗ trợ — không thay thế — phán đoán người.</div>
+        </div>
+        <div class="sub-skill">
+          <div class="sub-skill-name">🌐 Định hình (Shape)</div>
+          <div class="sub-skill-desc">Hiểu AI được xây dựng thế nào và cách định hình nó cho công bằng, minh bạch.</div>
+        </div>
+      </div>
+
+      <h3>Tiếng Anh — khoản đầu tư kép</h3>
+      <p>Năng lực tiếng Anh của Việt Nam từng sụt xuống nhóm "thấp" (EF EPI 2024, hạng 63/116), trước khi nhích lại nhóm "trung bình" (EF EPI 2025, hạng 64/123). Nghịch lý quan trọng mà chính EF nêu ra: dịch vụ AI dựa trên tiếng Anh vượt trội hơn nhiều so với tiếng Việt, nên người giỏi tiếng Anh tiếp cận được trợ lý AI mạnh, đáng tin và đa dạng hơn nhiều. Tiếng Anh không bị AI xóa bỏ — nó trở thành "chìa khóa khuếch đại" năng lực AI.</p>
+
+      <div class="vn-note">
+        <div class="vn-note-label">📍 Bắt đầu ngay</div>
+        <p>Dùng trực tiếp Claude / ChatGPT / Gemini với thói quen phản biện đầu ra — đây là cách học AI literacy tốt nhất và không mất tiền. Kết hợp với khóa "Elements of AI" (elementsofai.com, miễn phí, có bản tiếng Việt) của Đại học Helsinki.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align: center; padding: 3rem 2rem;">
+  <a href="tools.html" class="btn btn-primary">Xem công cụ học tập cụ thể →</a>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">🧭 La Bàn Tương Lai</div>
+        <div class="footer-desc">Tài liệu định hướng cho học sinh Việt Nam và phụ huynh trong kỷ nguyên AI.</div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Nội dung</div>
+        <a href="index.html">Tổng quan</a>
+        <a href="skills.html">4 Nhóm kỹ năng</a>
+        <a href="tools.html">Công cụ học tập</a>
+        <a href="action.html">Lộ trình hành động</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Nguồn tham khảo</div>
+        <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank">WEF Future of Jobs 2025</a>
+        <a href="https://www.oecd.org/education/2030-project/" target="_blank">OECD Learning Compass 2030</a>
+        <a href="https://ailiteracyframework.org" target="_blank">AILit Framework</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Dữ liệu: WEF, OECD, McKinsey, PISA 2022, EF EPI 2025</span>
+      <span>Cập nhật tháng 6/2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+</script>
+</body>
+</html>

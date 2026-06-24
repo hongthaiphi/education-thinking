@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lộ Trình Hành Động — La Bàn Tương Lai</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .phase-block {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; margin-bottom: 2rem;
+    }
+    .phase-header {
+      padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .phase-header.ph1 { background: #D8F3DC; }
+    .phase-header.ph2 { background: #FFF3E0; }
+    .phase-header.ph3 { background: #E3F2FD; }
+    .phase-icon { font-size: 2rem; }
+    .phase-meta {}
+    .phase-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 0.2rem; }
+    .phase-title { font-size: 1.15rem; font-weight: 800; }
+    .phase-body { padding: 1.75rem 2rem; }
+    .phase-body p { font-size: 0.93rem; line-height: 1.8; color: var(--ink); margin-bottom: 1rem; }
+    .action-list { list-style: none; padding: 0; }
+    .action-item {
+      display: flex; gap: 0.75rem; align-items: flex-start;
+      padding: 0.85rem 0; border-bottom: 1px solid var(--border);
+    }
+    .action-item:last-child { border-bottom: none; }
+    .action-bullet { width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 800; flex-shrink: 0; margin-top: 0.1rem; }
+    .action-content {}
+    .action-title { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .action-desc { font-size: 0.83rem; color: var(--ink-muted); line-height: 1.6; }
+    .signal-box {
+      background: var(--amber-light); border-left: 3px solid var(--amber);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 1.25rem 1.5rem; margin-top: 1rem;
+    }
+    .signal-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 0.5rem; }
+    .signal-item { font-size: 0.87rem; color: var(--ink); margin-bottom: 0.4rem; line-height: 1.6; }
+    .vn-context { background: var(--green); color: #fff; border-radius: var(--radius); padding: 2.5rem; margin: 3rem 0; }
+    .vn-context-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 1rem; }
+    .vn-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .vn-stat { text-align: center; }
+    .vn-stat-num { font-size: 2rem; font-weight: 800; color: #95D5B2; letter-spacing: -0.03em; }
+    .vn-stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.75); margin-top: 0.25rem; line-height: 1.5; }
+    .caveat-section { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; margin-top: 3rem; }
+    .caveat-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; color: var(--ink-muted); }
+    .caveat-item { font-size: 0.83rem; color: var(--ink-muted); line-height: 1.7; margin-bottom: 0.75rem; padding-left: 1rem; border-left: 2px solid var(--border); }
+    @media (max-width: 768px) {
+      .phase-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+      .vn-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">🧭 La Bàn Tương Lai</a>
+    <div class="nav-links">
+      <a href="index.html">Tổng quan</a>
+      <a href="skills.html">4 Nhóm kỹ năng</a>
+      <a href="tools.html">Công cụ học tập</a>
+      <a href="action.html" class="active">Lộ trình hành động</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-close" onclick="toggleMenu()">✕</div>
+  <a href="index.html" onclick="toggleMenu()">Tổng quan</a>
+  <a href="skills.html" onclick="toggleMenu()">4 Nhóm kỹ năng</a>
+  <a href="tools.html" onclick="toggleMenu()">Công cụ học tập</a>
+  <a href="action.html" onclick="toggleMenu()">Lộ trình hành động</a>
+</div>
+
+<section class="section" style="padding-bottom: 1rem;">
+  <div class="section-inner">
+    <span class="section-label">Thực hành</span>
+    <h1 class="section-title">Lộ trình hành động theo giai đoạn</h1>
+    <p class="section-sub">Dành cho phụ huynh có con học lớp 9 — hoặc cho bất kỳ ai muốn bắt đầu xây dựng "lõi" kỹ năng. Ba giai đoạn, không vội chuyên môn hóa.</p>
+
+    <!-- Bối cảnh VN -->
+    <div class="vn-context">
+      <div class="vn-context-title">📍 Bối cảnh Việt Nam — tại sao cần hành động ngay</div>
+      <div class="vn-stats">
+        <div class="vn-stat">
+          <div class="vn-stat-num">65%</div>
+          <div class="vn-stat-label">doanh nghiệp Việt coi khoảng cách kỹ năng ứng viên là rào cản chuyển đổi lớn nhất</div>
+        </div>
+        <div class="vn-stat">
+          <div class="vn-stat-num">30%</div>
+          <div class="vn-stat-label">GDP từ kinh tế số là mục tiêu Việt Nam đặt ra cho năm 2030</div>
+        </div>
+        <div class="vn-stat">
+          <div class="vn-stat-num">10M</div>
+          <div class="vn-stat-label">lao động cần đào tạo kỹ năng số theo Chương trình KTXHS 2026–2030</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 1rem;">
+  <div class="section-inner">
+
+    <!-- GIAI ĐOẠN 1 -->
+    <div class="phase-block">
+      <div class="phase-header ph1">
+        <div class="phase-icon">🌱</div>
+        <div class="phase-meta">
+          <div class="phase-tag">Giai đoạn 1 · Lớp 9–10</div>
+          <div class="phase-title">Xây "lõi" — chưa vội chuyên môn hóa</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <p>Đây là giai đoạn quan trọng nhất. Không cần chọn ngành. Không cần thi thêm chứng chỉ. Tập trung xây ba thứ có tỉ suất sinh lời cao nhất và ít rủi ro nhất: tư duy phản biện khi dùng AI, thói quen học cách học, và tiếng Anh.</p>
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-bullet">1</div>
+            <div class="action-content">
+              <div class="action-title">🛡️ Xây thói quen phản biện đầu ra AI</div>
+              <div class="action-desc">Sau mỗi lần dùng AI, bắt buộc hỏi: "Nguồn này có thật không? Lập luận có lỗ hổng nào? Còn thiếu góc nhìn nào?" Làm thành thói quen trước khi AI literacy trở thành điểm mấu chốt trong PISA 2029.</div>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-bullet">2</div>
+            <div class="action-content">
+              <div class="action-title">📓 Bắt đầu nhật ký học tập (5 phút/ngày)</div>
+              <div class="action-desc">Cuối mỗi ngày học: "Hôm nay tôi học được gì? Còn chỗ nào chưa hiểu? Ngày mai sẽ tập trung vào đâu?" Đây là cách đơn giản nhất để bắt đầu siêu nhận thức.</div>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-bullet">3</div>
+            <div class="action-content">
+              <div class="action-title">🎧 Học "Learning How to Learn" trên Coursera</div>
+              <div class="action-desc">Miễn phí audit. Đây là nền tảng khoa học để học hiệu quả hơn mọi thứ khác. Làm trước, rồi áp dụng vào tất cả các môn học còn lại.</div>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-bullet">4</div>
+            <div class="action-content">
+              <div class="action-title">🇬🇧 Củng cố tiếng Anh hàng ngày — ít nhất 20 phút</div>
+              <div class="action-desc">Kết hợp ELSA Speak (phát âm) + Newsela (đọc hiểu). Mục tiêu: đọc được bài tiếng Anh học thuật trước khi vào THPT. Đây là khoản đầu tư khuếch đại mọi kỹ năng khác.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- GIAI ĐOẠN 2 -->
+    <div class="phase-block">
+      <div class="phase-header ph2">
+        <div class="phase-icon">🌿</div>
+        <div class="phase-meta">
+          <div class="phase-tag">Giai đoạn 2 · Lớp 10–12</div>
+          <div class="phase-title">Mở rộng tiếp xúc — rèn kỹ năng xã hội và thử nhiều lĩnh vực</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <p>Lúc này nền tảng đã vững. Đến lúc mở rộng ra ngoài lớp học — vào câu lạc bộ, dự án nhóm, và tiếp xúc liên ngành. Tư duy hệ thống và sáng tạo phát triển tốt nhất khi được tiếp xúc đa dạng, không phải khi bị ép chuyên hóa sớm.</p>
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-bullet">1</div>
+            <div class="action-content">
+              <div class="action-title">🎙️ Tham gia ít nhất một hoạt động đòi hỏi lãnh đạo và hợp tác thực sự</div>
+              <div class="action-desc">Câu lạc bộ tranh biện, dự án cộng đồng, Toastmasters, nhóm nghiên cứu. Không phải hoạt động để ghi vào hồ sơ — mà để thực sự thất bại, học lại và phát triển. Lãnh đạo và ảnh hưởng xã hội là kỹ năng tăng nhanh nhất theo WEF (+22 pp).</div>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-bullet">2</div>
+            <div class="action-content">
+              <div class="action-title">🔬 Thử ít nhất 2 lĩnh vực ngoài sở trường</div>
+              <div class="action-desc">Nếu con thiên STEM: thử một hoạt động sáng tạo (viết, thiết kế, âm nhạc). Nếu con thiên xã hội: thử một dự án kỹ thuật đơn giản (lập trình cơ bản, phân tích dữ liệu nhỏ). Tư duy hệ thống phát triển ở điểm giao của các lĩnh vực.</div>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-bullet">3</div>
+            <div class="action-content">
+              <div class="action-title">🤖 Tập dùng AI như "đối tác tư duy" có giám sát</div>
+              <div class="action-desc">Dùng AI để brainstorm và khám phá — nhưng tự mình phán đoán và chịu trách nhiệm về kết quả cuối. Phân biệt rõ: AI giúp tạo ra ý tưởng, con người quyết định ý tưởng nào đúng, phù hợp và đạo đức.</div>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-bullet">4</div>
+            <div class="action-content">
+              <div class="action-title">📖 Xây hệ thống kiến thức trong Obsidian hoặc Notion</div>
+              <div class="action-desc">Ghi chú có liên kết giữa các môn học — không phải chép lại, mà là tổng hợp và kết nối. "Kinh tế học và lịch sử kết nối thế nào? Toán học giải thích điều gì trong sinh học?" Tư duy hệ thống bắt đầu từ thói quen kết nối.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- GIAI ĐOẠN 3 -->
+    <div class="phase-block">
+      <div class="phase-header ph3">
+        <div class="phase-icon">🌳</div>
+        <div class="phase-meta">
+          <div class="phase-tag">Giai đoạn 3 · Cuối THPT</div>
+          <div class="phase-title">Định hướng nghề — chọn hướng dựa trên "lõi" đã có</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <p>Bây giờ mới đến lúc chọn ngành. Không phải vì đã biết tất cả — mà vì đã có đủ nền tảng để ra quyết định có cơ sở hơn, và đủ năng lực thích ứng nếu cần thay đổi. Lựa chọn nên dựa trên hai tiêu chí: con người vẫn không thể thay thế được ở đó, và ngành đó cho phép kết hợp công nghệ với kỹ năng con người.</p>
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-bullet">1</div>
+            <div class="action-content">
+              <div class="action-title">🏥 Ưu tiên ngành con người không thể thay thế</div>
+              <div class="action-desc">Chăm sóc sức khỏe, giáo dục, tư vấn, luật, nghiên cứu, lãnh đạo tổ chức — các nghề đòi hỏi phán đoán, đàm phán và trách nhiệm đạo đức. Đây là những nghề McKinsey xếp vào nhóm ít bị ảnh hưởng nhất bởi tự động hóa.</div>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-bullet">2</div>
+            <div class="action-content">
+              <div class="action-title">🎓 Chọn ngành/trường dạy năng lực AI, không chỉ kiến thức tĩnh</div>
+              <div class="action-desc">Hỏi trực tiếp: trường/ngành này dạy sinh viên cách làm việc với AI không? Có không gian cho dự án thực tế, thất bại và học lại không? Bằng cấp + AI literacy là bộ đôi, không phải thay thế nhau.</div>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-bullet">3</div>
+            <div class="action-content">
+              <div class="action-title">📊 Theo dõi ngành tăng trưởng tại Việt Nam</div>
+              <div class="action-desc">Năng lượng tái tạo, logistics thông minh, chăm sóc sức khỏe (già hóa dân số), nông nghiệp công nghệ, giáo dục — đây là các ngành WEF và dữ liệu lao động Việt Nam xác định là tăng trưởng nhanh đến 2030.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TÍN HIỆU CẦN THEO DÕI -->
+    <div class="signal-box">
+      <div class="signal-label">⚡ Tín hiệu cần theo dõi để điều chỉnh chiến lược</div>
+      <div class="signal-item">🔴 <strong>Con phụ thuộc AI đến mức giảm khả năng tự lập luận</strong> → can thiệp ngay: tăng bài tập tư duy độc lập, giảm thời gian dùng AI.</div>
+      <div class="signal-item">🟡 <strong>Kết quả học vững nhưng yếu tư duy bậc cao</strong> → chuyển sang bài toán mở và dự án thực tế, giảm luyện đề.</div>
+      <div class="signal-item">🟡 <strong>Con giỏi một lĩnh vực nhưng không có kỹ năng xã hội</strong> → ưu tiên hoạt động ngoài lớp học ngay, không chờ đến THPT.</div>
+      <div class="signal-item">🟢 <strong>Theo dõi PISA 2029</strong> — kỳ đánh giá đầu tiên về Media & AI Literacy. Đây sẽ là chỉ báo chính sách quan trọng nhất về hướng đi giáo dục Việt Nam.</div>
+    </div>
+
+    <!-- CAVEATS -->
+    <div class="caveat-section">
+      <div class="caveat-title">⚠️ Giới hạn và lưu ý khi đọc tài liệu này</div>
+      <div class="caveat-item">Dữ liệu định lượng của McKinsey (57% giờ làm việc, AI fluency tăng 7 lần) dựa trên thị trường Mỹ và châu Âu — không phải Việt Nam. Việt Nam có cơ cấu lao động khác (nông nghiệp, sản xuất gia công còn lớn), cần thận trọng khi ngoại suy.</div>
+      <div class="caveat-item">Con số "AI đóng góp 79,3 tỷ USD cho Việt Nam vào 2030" là dự báo, không phải số đã xảy ra — nên xem là ước tính tham khảo.</div>
+      <div class="caveat-item">Tài liệu này tập trung vào kỹ năng nền tảng có thể chuyển giao, không phủ nhận giá trị của kiến thức chuyên môn sâu. Lập luận là: ở tuổi 15 chưa rõ định hướng, đầu tư vào "lõi" có tỉ suất sinh lời cao và rủi ro thấp hơn so với chuyên môn hóa sớm — nhưng chuyên môn vẫn cần thiết về sau.</div>
+      <div class="caveat-item">Khung AILit của OECD-EC đang tiến hóa — số miền và năng lực có thể thay đổi giữa các phiên bản 2025–2026. Theo dõi ailiteracyframework.org để cập nhật.</div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">🧭 La Bàn Tương Lai</div>
+        <div class="footer-desc">Tài liệu định hướng cho học sinh Việt Nam và phụ huynh trong kỷ nguyên AI. Tổng hợp từ WEF, OECD và McKinsey.</div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Nội dung</div>
+        <a href="index.html">Tổng quan</a>
+        <a href="skills.html">4 Nhóm kỹ năng</a>
+        <a href="tools.html">Công cụ học tập</a>
+        <a href="action.html">Lộ trình hành động</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Nguồn tham khảo</div>
+        <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank">WEF Future of Jobs 2025</a>
+        <a href="https://www.oecd.org/education/2030-project/" target="_blank">OECD Learning Compass 2030</a>
+        <a href="https://www.mckinsey.com/mgi" target="_blank">McKinsey Global Institute</a>
+        <a href="https://ailiteracyframework.org" target="_blank">AILit Framework</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Dữ liệu: WEF, OECD, McKinsey, PISA 2022, EF EPI 2025</span>
+      <span>Cập nhật tháng 6/2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+</script>
+</body>
+</html>

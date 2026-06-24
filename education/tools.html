@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Công Cụ Học Tập — La Bàn Tương Lai</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .filter-btn {
+      padding: 0.4rem 1rem; border-radius: 100px; border: 1.5px solid var(--border);
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      background: var(--surface); color: var(--ink-muted);
+      transition: all 0.15s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--green); color: #fff; border-color: var(--green); }
+    .tools-section-title {
+      font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .tools-section-sub { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 1.25rem; }
+    .tool-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem 1.5rem;
+      display: flex; gap: 1.1rem; align-items: flex-start;
+      margin-bottom: 0.75rem; transition: box-shadow 0.15s;
+    }
+    .tool-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+    .tool-card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; flex-shrink: 0;
+    }
+    .tool-card-body { flex: 1; }
+    .tool-card-name { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .tool-card-desc { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.6; }
+    .tool-card-url { font-size: 0.78rem; color: var(--green-mid); margin-top: 0.4rem; }
+    .tools-group { margin-bottom: 3rem; }
+    .skill-section { padding: 3rem 2rem; border-bottom: 1px solid var(--border); }
+    .skill-section:last-of-type { border-bottom: none; }
+    .skill-section-inner { max-width: var(--max); margin: 0 auto; }
+    .badge-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.35rem 0.85rem; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 700;
+    }
+    .pill-1 { background: #D8F3DC; color: #1B4332; }
+    .pill-2 { background: #FFF3E0; color: #E76F00; }
+    .pill-3 { background: #EDE7F6; color: #6A1B9A; }
+    .pill-4 { background: #E3F2FD; color: #1565C0; }
+    .recommend-box {
+      background: var(--green); color: #fff;
+      border-radius: var(--radius); padding: 1.75rem 2rem;
+      margin-top: 2.5rem;
+    }
+    .recommend-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .recommend-items { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .recommend-item {
+      background: rgba(255,255,255,0.12); border-radius: var(--radius-sm);
+      padding: 0.6rem 1rem; font-size: 0.88rem; font-weight: 600;
+    }
+    .recommend-note { font-size: 0.82rem; color: rgba(255,255,255,0.7); margin-top: 0.75rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">🧭 La Bàn Tương Lai</a>
+    <div class="nav-links">
+      <a href="index.html">Tổng quan</a>
+      <a href="skills.html">4 Nhóm kỹ năng</a>
+      <a href="tools.html" class="active">Công cụ học tập</a>
+      <a href="action.html">Lộ trình hành động</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-close" onclick="toggleMenu()">✕</div>
+  <a href="index.html" onclick="toggleMenu()">Tổng quan</a>
+  <a href="skills.html" onclick="toggleMenu()">4 Nhóm kỹ năng</a>
+  <a href="tools.html" onclick="toggleMenu()">Công cụ học tập</a>
+  <a href="action.html" onclick="toggleMenu()">Lộ trình hành động</a>
+</div>
+
+<section class="section" style="padding-bottom: 1rem;">
+  <div class="section-inner">
+    <span class="section-label">Danh sách</span>
+    <h1 class="section-title">Công cụ học tập theo từng nhóm kỹ năng</h1>
+    <p class="section-sub">Ưu tiên những thứ dùng được ngay, không cần trả tiền ban đầu. Gợi ý thực tế: bắt đầu với 3 công cụ, không hơn.</p>
+
+    <div class="recommend-box">
+      <div class="recommend-title">⚡ Bắt đầu từ 3 công cụ này nếu chưa biết chọn đâu</div>
+      <div class="recommend-items">
+        <div class="recommend-item">📖 Learning How to Learn (Coursera)</div>
+        <div class="recommend-item">🃏 Anki</div>
+        <div class="recommend-item">🎤 ELSA Speak</div>
+      </div>
+      <div class="recommend-note">Ba thứ này đủ kéo dài cả năm và tạo nền cho mọi thứ còn lại.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NHÓM 1 -->
+<div class="skill-section">
+  <div class="skill-section-inner">
+    <div class="badge-pill pill-1" style="margin-bottom: 1.25rem;">🧠 Nhóm 01 — Tư duy nhận thức bậc cao</div>
+
+    <div class="tools-group">
+      <div class="tools-section-title">📚 Kiến thức nền & tư duy hệ thống</div>
+      <div class="tools-section-sub">Xây nền tảng logic, toán học, khoa học — điều kiện tiên quyết để tư duy bậc cao hoạt động được.</div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">🔵</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Khan Academy <span class="tool-badge badge-free">Miễn phí</span></div>
+          <div class="tool-card-desc">Toán, khoa học, kinh tế — miễn phí hoàn toàn. Nền tảng logic tốt nhất hiện có, có thể học từ đầu đến nâng cao. Phù hợp bổ sung song song với chương trình trường.</div>
+          <div class="tool-card-url">khanacademy.org</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">⭐</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Brilliant.org <span class="tool-badge badge-paid">Trả phí</span></div>
+          <div class="tool-card-desc">Toán, logic, khoa học máy tính theo kiểu giải quyết vấn đề thực sự, không học vẹt. Giao diện đẹp, bài tập tương tác. Xứng đáng chi phí nếu con nghiêm túc với tư duy logic.</div>
+          <div class="tool-card-url">brilliant.org</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">🎓</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Coursera / edX <span class="tool-badge badge-free">Audit miễn phí</span></div>
+          <div class="tool-card-desc">Khóa "Critical Thinking", "Systems Thinking" từ đại học thật. Chọn chế độ audit để học miễn phí, bỏ qua chứng chỉ. Phù hợp học sinh THPT trở lên.</div>
+          <div class="tool-card-url">coursera.org · edx.org</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tools-group">
+      <div class="tools-section-title">⚖️ Tranh luận & lập luận có cấu trúc</div>
+      <div class="tools-section-sub">Rèn kỹ năng xây dựng và phản bác lập luận — trực tiếp chống automation bias.</div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">💬</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Kialo <span class="tool-badge badge-free">Miễn phí</span></div>
+          <div class="tool-card-desc">Nền tảng tranh luận có cấu trúc. Mỗi lập luận phải được gắn với luận điểm cụ thể — buộc người dùng tư duy có hệ thống. Tốt để luyện phản biện theo cặp hoặc nhóm.</div>
+          <div class="tool-card-url">kialo.com</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">📱</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Socratic by Google <span class="tool-badge badge-free">Miễn phí</span></div>
+          <div class="tool-card-desc">Chụp ảnh bài toán hoặc câu hỏi, nhận giải thích từng bước kèm lý do. Khác với ChatGPT ở chỗ luôn giải thích "tại sao", không chỉ "đáp án là gì".</div>
+          <div class="tool-card-url">App iOS & Android</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NHÓM 2 -->
+<div class="skill-section">
+  <div class="skill-section-inner">
+    <div class="badge-pill pill-2" style="margin-bottom: 1.25rem;">🤝 Nhóm 02 — Kỹ năng xã hội–cảm xúc</div>
+
+    <div class="tools-group">
+      <div class="tools-section-title">🗣️ Giao tiếp & trình bày</div>
+      <div class="tools-section-sub">Luyện nói trước đám đông — kỹ năng quan trọng nhất mà trường học ít dạy nhất.</div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">🎙️</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Toastmasters <span class="tool-badge badge-free">Rất rẻ</span></div>
+          <div class="tool-card-desc">Club thực hành nói trước đám đông — cộng đồng thật, phản hồi thật, an toàn để thất bại. Có chi nhánh tại Hà Nội. Hiệu quả nhất trong danh sách này cho kỹ năng lãnh đạo và ảnh hưởng.</div>
+          <div class="tool-card-url">toastmasters.org · tìm "Toastmasters Hà Nội"</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">🎤</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Orai <span class="tool-badge badge-paid">Freemium</span></div>
+          <div class="tool-card-desc">AI phân tích giọng nói thực tế: tốc độ, từ đệm ("ừm", "à"), sự tự tin, độ rõ ràng. Phản hồi ngay sau mỗi bài nói. Tốt nhất để tự luyện tại nhà.</div>
+          <div class="tool-card-url">oraiapp.com</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tools-group">
+      <div class="tools-section-title">🧘 Điều tiết cảm xúc & sức khỏe tâm thần</div>
+      <div class="tools-section-sub">Nền tảng cho khả năng phục hồi — quan trọng nhưng ít ai đầu tư.</div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">🌿</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Headspace / Calm <span class="tool-badge badge-paid">Freemium</span></div>
+          <div class="tool-card-desc">Mindfulness có bằng chứng khoa học. Rèn khả năng điều tiết cảm xúc và chú ý — điều kiện tiên quyết để học hiệu quả. Headspace có nội dung dành riêng cho teen.</div>
+          <div class="tool-card-url">headspace.com · calm.com</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">🤖</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Woebot <span class="tool-badge badge-free">Miễn phí</span></div>
+          <div class="tool-card-desc">Chatbot CBT (liệu pháp nhận thức hành vi) miễn phí, phù hợp tuổi teen. Không thay thế chuyên gia nhưng hữu ích để nhận diện và đặt tên cho cảm xúc.</div>
+          <div class="tool-card-url">woebothealth.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NHÓM 3 -->
+<div class="skill-section">
+  <div class="skill-section-inner">
+    <div class="badge-pill pill-3" style="margin-bottom: 1.25rem;">🔄 Nhóm 03 — Học cách học</div>
+
+    <div class="tools-group">
+      <div class="tools-section-title">🃏 Spaced repetition (ôn tập cách quãng)</div>
+      <div class="tools-section-sub">Khoa học nhận thức chứng minh: ôn tập cách quãng tạo ghi nhớ bền nhất — hiệu quả hơn học nhồi 3–5 lần.</div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">🎴</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Anki <span class="tool-badge badge-free">Miễn phí (desktop + Android)</span></div>
+          <div class="tool-card-desc">Thuật toán ôn tập tối ưu nhất hiện có. Miễn phí trên desktop và Android, iOS trả phí một lần (~25USD). Có thể dùng cho mọi môn học — từ từ vựng đến lịch sử. Nên học cách dùng đúng trước (xem hướng dẫn của Anki community).</div>
+          <div class="tool-card-url">ankiweb.net</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">🗂️</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">RemNote <span class="tool-badge badge-free">Freemium</span></div>
+          <div class="tool-card-desc">Kết hợp ghi chú có cấu trúc + flashcard spaced repetition. Tốt hơn Anki cho người muốn xây dựng hệ thống kiến thức liên kết, không chỉ học thuộc.</div>
+          <div class="tool-card-url">remnote.com</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tools-group">
+      <div class="tools-section-title">🗓️ Quản lý việc học & phản tư</div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">📝</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Notion <span class="tool-badge badge-free">Miễn phí cá nhân</span></div>
+          <div class="tool-card-desc">Nhật ký học tập, theo dõi tiến độ, phản tư có cấu trúc. Dùng template "Weekly Review" để hỏi mình hàng tuần: học được gì, còn lỗ hổng nào, tuần sau tập trung vào đâu.</div>
+          <div class="tool-card-url">notion.so</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">🔮</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Obsidian <span class="tool-badge badge-free">Miễn phí</span></div>
+          <div class="tool-card-desc">Xây dựng "bản đồ kiến thức" liên kết — phát triển tư duy hệ thống dài hạn. Phù hợp học sinh cuối THPT trở lên. Dữ liệu lưu trên máy, không phụ thuộc internet.</div>
+          <div class="tool-card-url">obsidian.md</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-card" style="background: var(--green-light); border-color: #95D5B2;">
+      <div class="tool-card-icon" style="background: var(--green); font-size: 1.4rem;">⭐</div>
+      <div class="tool-card-body">
+        <div class="tool-card-name" style="color: var(--green);">Learning How to Learn — Coursera <span class="tool-badge badge-free">Miễn phí audit</span></div>
+        <div class="tool-card-desc">Khóa của Barbara Oakley, được đánh giá là khóa online phổ biến nhất mọi thời đại. Giải thích khoa học thần kinh của việc học, kỹ thuật pomodoro, spaced repetition và tư duy phân tán. <strong>Nên học trước mọi thứ khác.</strong></div>
+        <div class="tool-card-url">coursera.org → tìm "Learning How to Learn"</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NHÓM 4 -->
+<div class="skill-section">
+  <div class="skill-section-inner">
+    <div class="badge-pill pill-4" style="margin-bottom: 1.25rem;">🤖 Nhóm 04 — AI Literacy & Tiếng Anh</div>
+
+    <div class="tools-group">
+      <div class="tools-section-title">🤖 AI Literacy</div>
+      <div class="tools-section-sub">Không cần code. Mục tiêu: hiểu AI hoạt động thế nào, khi nào tin, khi nào không.</div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">🇫🇮</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Elements of AI <span class="tool-badge badge-free">Miễn phí</span></div>
+          <div class="tool-card-desc">Khóa của Đại học Helsinki, giải thích AI không cần code. Có bản tiếng Việt. Phù hợp tất cả mọi người từ học sinh THCS trở lên. Điểm bắt đầu lý tưởng nhất về AI literacy.</div>
+          <div class="tool-card-url">elementsofai.com</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">🧪</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Day of AI (MIT) <span class="tool-badge badge-free">Miễn phí</span></div>
+          <div class="tool-card-desc">Tài nguyên giáo dục K-12 từ MIT về AI literacy. Bài học có cấu trúc rõ, phù hợp học sinh phổ thông. Có thể dùng tự học hoặc giáo viên dùng trong lớp.</div>
+          <div class="tool-card-url">dayofai.org</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">💡</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Claude / ChatGPT / Gemini <span class="tool-badge badge-free">Freemium</span></div>
+          <div class="tool-card-desc">Dùng trực tiếp với thói quen phản biện: sau mỗi đầu ra AI, hỏi "nguồn này có thật không?", "lập luận có lỗ hổng nào?", "còn thiếu góc nhìn nào?". Đây là cách học AI literacy hiệu quả nhất và không tốn tiền.</div>
+          <div class="tool-card-url">claude.ai · chatgpt.com · gemini.google.com</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tools-group">
+      <div class="tools-section-title">🇬🇧 Tiếng Anh</div>
+      <div class="tools-section-sub">Chìa khóa khuếch đại năng lực AI. Mục tiêu: đọc hiểu học thuật + nói được, không chỉ thi được.</div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">🎯</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">ELSA Speak <span class="tool-badge badge-paid">Freemium</span></div>
+          <div class="tool-card-desc">AI phân tích phát âm tiếng Anh theo từng âm vị — tốt nhất hiện có cho người Việt. Chỉ ra chính xác âm nào sai và cách sửa. Khác hẳn Duolingo ở độ sâu phản hồi phát âm.</div>
+          <div class="tool-card-url">elsaspeak.com</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">📰</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Newsela <span class="tool-badge badge-free">Freemium</span></div>
+          <div class="tool-card-desc">Đọc báo thật (không phải bài mẫu học thuật khô) được điều chỉnh theo trình độ đọc. Rèn đọc hiểu + từ vựng học thuật theo cách tự nhiên nhất. Có câu hỏi comprehension sau mỗi bài.</div>
+          <div class="tool-card-url">newsela.com</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-icon">🐦</div>
+        <div class="tool-card-body">
+          <div class="tool-card-name">Duolingo <span class="tool-badge badge-free">Freemium</span></div>
+          <div class="tool-card-desc">Duy trì thói quen hàng ngày, gamification tốt. Không đủ để giỏi thật — nhưng giúp không để tiếng Anh "rỉ sét". Dùng kết hợp với ELSA và Newsela, không dùng một mình.</div>
+          <div class="tool-card-url">duolingo.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align: center; padding: 3rem 2rem;">
+  <a href="action.html" class="btn btn-primary">Xem lộ trình hành động theo giai đoạn →</a>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">🧭 La Bàn Tương Lai</div>
+        <div class="footer-desc">Tài liệu định hướng cho học sinh Việt Nam và phụ huynh trong kỷ nguyên AI.</div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Nội dung</div>
+        <a href="index.html">Tổng quan</a>
+        <a href="skills.html">4 Nhóm kỹ năng</a>
+        <a href="tools.html">Công cụ học tập</a>
+        <a href="action.html">Lộ trình hành động</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Nguồn tham khảo</div>
+        <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank">WEF Future of Jobs 2025</a>
+        <a href="https://www.oecd.org/education/2030-project/" target="_blank">OECD Learning Compass 2030</a>
+        <a href="https://ailiteracyframework.org" target="_blank">AILit Framework</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Dữ liệu: WEF, OECD, McKinsey, PISA 2022, EF EPI 2025</span>
+      <span>Cập nhật tháng 6/2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+</script>
+</body>
+</html>
